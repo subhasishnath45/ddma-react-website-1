@@ -1,0 +1,115 @@
+@use "../base" as *;
+
+.reviews {
+  background: $clr-grey-10;
+}
+
+.review {
+  background: $clr-white;
+  padding: 1.5rem 2rem;
+  border-radius: $radius;
+  box-shadow: $light-shadow;
+  transition: $transition;
+  text-align: center;
+  max-width: 40rem;
+  margin: 0 auto;
+  width: 90vw;
+
+  &:hover {
+    box-shadow: $dark-shadow;
+  }
+}
+
+.img-container {
+  position: relative;
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  margin: 0 auto 1.5rem;
+  background: $clr-primary-5;
+
+  &::before {
+    content: '';
+    width: 100%;
+    height: 100%;
+    background: $clr-primary-5;
+    position: absolute;
+    top: -0.25rem;
+    right: -0.5rem;
+    border-radius: 50%;
+  }
+}
+
+.person-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+  position: relative;
+}
+
+.quote-icon {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transform: translateY(25%);
+  background: $clr-primary-5;
+  color: $clr-white;
+  z-index: 1;
+}
+
+.author {
+  margin-bottom: 0.25rem;
+  text-transform: capitalize;
+}
+
+.job {
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
+  color: $clr-primary-5;
+  font-size: 0.85rem;
+  letter-spacing: $spacing;
+}
+
+.info {
+  margin-bottom: 0.75rem;
+  color: $clr-grey-5;
+}
+
+.prev-btn,
+.next-btn {
+  color: $clr-primary-7;
+  font-size: 1.25rem;
+  background: transparent;
+  border: none;
+  margin: 0 0.5rem;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    color: $clr-primary-5;
+  }
+}
+
+.random-btn {
+  margin-top: 0.5rem;
+  background: $clr-primary-10;
+  color: $clr-primary-5;
+  padding: 0.25rem 0.5rem;
+  text-transform: capitalize;
+  border-radius: $radius;
+  transition: $transition;
+  border: none;
+  cursor: pointer;
+  letter-spacing: $spacing;
+
+  &:hover {
+    background: $clr-primary-5;
+    color: $clr-primary-1;
+  }
+}

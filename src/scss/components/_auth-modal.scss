@@ -1,0 +1,259 @@
+@use "../base" as *;
+
+// Login / register overlay — layout matches the screenshot, colors use site teals
+
+#portal {
+  position: relative;
+  z-index: 10000;
+}
+
+.auth-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.25rem;
+  background: rgba(15, 40, 45, 0.45);
+}
+
+.auth-card {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
+  max-height: 92vh;
+  overflow-y: auto;
+  background: $clr-white;
+  border-radius: 1.5rem;
+  padding: 1.75rem 1.6rem 1.4rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+  text-align: center;
+
+  // Undo global h2 / p spacing from index.scss so the card stays compact
+  h2,
+  p {
+    margin-bottom: 0;
+  }
+}
+
+.auth-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.85rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 0;
+  border-radius: 50%;
+  background: $clr-grey-10;
+  color: $clr-grey-2;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1rem;
+  transition: $transition;
+
+  &:hover {
+    background: $clr-primary-9;
+    color: $clr-primary-1;
+  }
+}
+
+.auth-avatar {
+  width: 4.5rem;
+  height: 4.5rem;
+  margin: 0 auto 1.1rem;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  letter-spacing: 0.08rem;
+  color: $clr-white;
+  background: linear-gradient(180deg, $clr-primary-7 0%, $clr-primary-4 100%);
+  box-shadow: 0 8px 18px rgba(17, 122, 131, 0.35);
+}
+
+.auth-title {
+  margin-bottom: 0.3rem;
+  color: $clr-grey-1;
+  font-size: 1.25rem;
+  letter-spacing: 0.02rem;
+}
+
+.auth-subtitle {
+  margin-bottom: 0.9rem;
+  color: $clr-grey-5;
+  font-size: 0.9rem;
+}
+
+.auth-divider {
+  border: 0;
+  border-top: 1px solid $clr-grey-9;
+  margin: 0 0 1.25rem;
+}
+
+.auth-form {
+  text-align: left;
+}
+
+.auth-row {
+  margin-bottom: 0.95rem;
+}
+
+.auth-label {
+  display: block;
+  margin-bottom: 0.4rem;
+  color: $clr-grey-1;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.auth-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  > i {
+    position: absolute;
+    left: 0.9rem;
+    color: $clr-grey-6;
+    font-size: 0.85rem;
+    pointer-events: none;
+  }
+}
+
+.auth-input {
+  width: 100%;
+  padding: 0.7rem 2.5rem 0.7rem 2.35rem;
+  border: 1px solid $clr-grey-8;
+  border-radius: 1.5rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  color: $clr-grey-1;
+  background: $clr-white;
+  transition: $transition;
+
+  &::placeholder {
+    color: $clr-grey-6;
+  }
+
+  &:focus {
+    outline: none;
+    border-color: $clr-primary-5;
+    box-shadow: 0 0 0 3px $clr-primary-10;
+  }
+}
+
+.auth-eye {
+  position: absolute;
+  right: 0.55rem;
+  border: 0;
+  background: transparent;
+  color: $clr-grey-5;
+  cursor: pointer;
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 0.9rem;
+
+  &:hover {
+    color: $clr-primary-5;
+  }
+}
+
+.auth-error {
+  margin-top: 0.35rem;
+  color: hsl(0, 70%, 45%);
+  font-size: 0.8rem;
+}
+
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.25rem 0 1.1rem;
+  flex-wrap: wrap;
+}
+
+.auth-check {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: $clr-grey-3;
+  font-size: 0.85rem;
+  cursor: pointer;
+
+  input {
+    accent-color: $clr-primary-5;
+    cursor: pointer;
+  }
+}
+
+.auth-text-btn,
+.auth-switch {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  color: $clr-grey-1;
+  font-weight: 600;
+  font-size: 0.85rem;
+  font-family: inherit;
+  cursor: pointer;
+
+  &:hover {
+    color: $clr-primary-5;
+  }
+}
+
+.auth-text-btn {
+  color: $clr-grey-2;
+}
+
+.auth-hint {
+  margin: -0.5rem 0 0.85rem;
+  color: $clr-primary-2;
+  font-size: 0.8rem;
+}
+
+.auth-submit {
+  width: 100%;
+  border: 0;
+  border-radius: 2rem;
+  padding: 0.8rem 1rem;
+  margin-top: 0.15rem;
+  color: $clr-white;
+  font-family: inherit;
+  font-size: 1rem;
+  letter-spacing: 0.04rem;
+  cursor: pointer;
+  background: linear-gradient(90deg, $clr-primary-5 0%, $clr-primary-3 100%);
+  box-shadow: 0 8px 16px rgba(17, 122, 131, 0.28);
+  transition: $transition;
+
+  &:hover {
+    background: linear-gradient(90deg, $clr-primary-4 0%, $clr-primary-2 100%);
+  }
+}
+
+.auth-success {
+  margin-top: 0.85rem;
+  color: $clr-primary-2;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.auth-footer {
+  margin-top: 1.15rem;
+  color: $clr-grey-5;
+  font-size: 0.88rem;
+}
+
+.auth-switch {
+  color: $clr-grey-1;
+  font-size: 0.88rem;
+}

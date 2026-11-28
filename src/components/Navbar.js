@@ -6,6 +6,7 @@
  * 2. Conditional class names based on state
  * 3. Passing callback props to child components (onClose)
  * 4. Rendering lists with .map()
+ * 5. Callback props: onLoginClick opens the AuthModal owned by App
  *
  * Mobile menu flow:
  * - showLinks starts as false → menu is hidden (CSS height: 0)
@@ -20,27 +21,41 @@ import PageLinks from './PageLinks'
 import SocialLink from './SocialLink'
 import '../scss/components/_navbar.scss'
 
-const Navbar = () => {
+const Navbar = ({ onLoginClick }) => {
   // Local component state: is the mobile nav open?
   // let showLinks = false;
   const [showLinks, setShowLinks] = useState(false)
 
+  /**
+   * Login CTA — only Login is on the page (Register lives inside the modal).
+   * Close the mobile overlay first so it does not sit on top of the portal.
+   */
+  const handleLoginClick = () => {
+    setShowLinks(false)
+    onLoginClick()
+  }
+
   return (
     <nav className='navbar'>
       <div className='nav-center'>
-        {/* Logo + hamburger (hamburger is CSS-hidden on large screens) */}
+        {/* Logo + Login (mobile) + hamburger (hamburger is CSS-hidden on large screens) */}
         <div className='nav-header'>
           <img src={logo} className='nav-logo' alt='backroads' />
-          
-          <button
-            type='button'
-            className='nav-toggle'
-            id='nav-toggle'
-            // Toggle between open and closed on each click
-            onClick={() => setShowLinks(!showLinks)}
-          >
-            <i className='fas fa-bars'></i>
-          </button>
+
+          <div className='nav-header-actions'>
+            <button type='button' className='nav-login' onClick={handleLoginClick}>
+              Login
+            </button>
+            <button
+              type='button'
+              className='nav-toggle'
+              id='nav-toggle'
+              // Toggle between open and closed on each click
+              onClick={() => setShowLinks(!showLinks)}
+            >
+              <i className='fas fa-bars'></i>
+            </button>
+          </div>
         </div>
 
         {/*
@@ -55,13 +70,18 @@ const Navbar = () => {
           onClose={() => setShowLinks(false)}
         />
 
-        {/* Desktop social icons (often hidden/shown via CSS media queries) */}
-        <ul className='nav-icons'>
-          {socialLinks.map((link) => {
-            // {...link} spreads id, href, icon as individual props
-            return <SocialLink {...link} key={link.id} itemClass='nav-icon' />
-          })}
-        </ul>
+        {/* Desktop: Login CTA sits with the social icons on the right */}
+        <div className='nav-end'>
+          <button type='button' className='nav-login nav-login-desktop' onClick={handleLoginClick}>
+            Login
+          </button>
+          <ul className='nav-icons'>
+            {socialLinks.map((link) => {
+              // {...link} spreads id, href, icon as individual props
+              return <SocialLink {...link} key={link.id} itemClass='nav-icon' />
+            })}
+          </ul>
+        </div>
       </div>
     </nav>
   )

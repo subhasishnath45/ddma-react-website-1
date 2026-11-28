@@ -70,9 +70,19 @@ const Form = () => {
       nextErrors.lastName = 'Last name is required.'
     }
 
+    // Email: first require a non-empty value (trim() ignores spaces-only input).
     if (!data.email.trim()) {
       nextErrors.email = 'Email is required.'
     } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+      // If there is text, check it looks like an email with this regex:
+      //   ^            start of the string
+      //   [^\s@]+      one or more characters that are not whitespace or @  (local part)
+      //   @            a single @
+      //   [^\s@]+      one or more characters that are not whitespace or @  (domain)
+      //   \.           a literal dot
+      //   [^\s@]+      one or more characters that are not whitespace or @  (TLD, e.g. com)
+      //   $            end of the string
+      // .test() returns true if the whole string matches; we error when it does not.
       nextErrors.email = 'Enter a valid email address.'
     }
 
